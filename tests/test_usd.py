@@ -20,6 +20,10 @@ GOLDEN_DIR = Path(__file__).parent / "data"
 NET = GOLDEN_DIR / "2026-09-02-net15"
 USD = GOLDEN_DIR / "2026-09-02-net15-usd"
 MAP = Path(__file__).parents[1] / "data" / "fx_lines.json"
+# The committed -usd root is frozen with the map of 2026-09-02, which still
+# converted DBMF_EU as a EUR line. It is a USD line and left the live map on
+# 2026-11-30 (EU_SUBSTITUTE_SPEC §12 erratum 16); the root was not regenerated.
+FROZEN_MAP = {"DBMF_EU": {"fx": "EURUSD", "scale": 1}} | json.loads(MAP.read_text())
 
 SYN = [("2024-01-01", 100.0), ("2024-01-02", 101.0), ("2024-01-03", 102.0),
        ("2024-01-04", 103.0), ("2024-01-05", 104.0)]
@@ -175,7 +179,7 @@ def test_existing_out_dir_refused_without_force(src, tmp_path):
 
 def test_generator_reproduces_the_committed_usd_root_byte_for_byte(tmp_path):
     out = tmp_path / "usd"
-    usd_main([str(NET), "--map", str(MAP), "--out", str(out)])
+    usd_main([str(NET), "--map", str(write_map(tmp_path / "frozen.json", FROZEN_MAP)), "--out", str(out)])
     produced = sorted(p.relative_to(out) for p in out.rglob("*") if p.is_file())
     committed = sorted(p.relative_to(USD) for p in USD.rglob("*") if p.is_file())
     assert produced == committed
@@ -188,7 +192,8 @@ def test_the_usd_root_differs_from_its_parent_in_the_mapped_symbols_alone():
     moved = [p.name for p in sorted((USD / "adjusted").glob("*.csv"))
              if not filecmp.cmp(p, NET / "adjusted" / p.name, shallow=False)]
     assert moved == ["DBMF_EU.csv", "LQQ.csv", "MVEA.csv", "XSPS.csv"]
-    assert sorted(json.loads(MAP.read_text())) == [p.removesuffix(".csv") for p in moved]
+    assert sorted(FROZEN_MAP) == [p.removesuffix(".csv") for p in moved]
+    assert sorted(json.loads(MAP.read_text())) == ["LQQ", "MVEA", "XSPS"]
     for name in moved:
         assert not (USD / "unadjusted" / name).exists()
     assert filecmp.cmp(USD / "unadjusted" / "TQQQ.csv", NET / "unadjusted" / "TQQQ.csv", shallow=False)

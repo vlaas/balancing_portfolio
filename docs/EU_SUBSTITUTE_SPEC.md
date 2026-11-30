@@ -611,3 +611,26 @@ order mechanics beyond the cost map; any change to engine files or
     closes on the other (2020-08-31, 2021-05-31, 2026-08-31 on the LSE lines
     and CNDX; every 12-31 on MVEA) — the engine's union calendar, unchanged,
     stated in the verdict.
+16. **§3.5 currency — erratum 5 corrected (2026-11-30).** `DBMF_EU`
+    (`EURONEXT:DBMF`) is a **USD** line, as §3.1 expected, not the EUR line
+    recorded on 2026-09-02. Evidence: TradingView's `symbol_resolved` answer
+    and its symbol search both report `USD`; the line opened at 100.1 on
+    2025-03-17 (a $100 share class; ~91.6 in EUR at that day's rate); and the
+    weekly return gap to US `DBMF` has a EURUSD beta of −0.2, against −1.1 for
+    the EUR-quoted LQQ (vs QLD) and 0.0 for the USD-quoted CNDX (vs QQQ).
+    `DBMF_EU` left `data/fx_lines.json` and the line registry reads USD.
+    **Not regenerated**, and therefore still carrying a spurious `× EURUSD`
+    factor on `DBMF_EU` (1.09209 → 1.15877 over the frozen window, about
+    +4 %/yr): the frozen `tests/data/2026-09-02-net15-usd` root and its `-hc`
+    derivative (`tests/test_usd.py` reproduces the former from the map as it was);
+    `results/overlap_eu` P6 and P8; `results/eu_points_2025.json` and
+    `_c20.json`, the lanes that trade `DBMF_EU`; and every `DBMF_EU` figure
+    quoted from them in `notes/eu-verdict.md` and
+    `docs/WINNING_STRATEGIES_CASH_SLEEVE.md` — in particular "+5 %/yr ahead of
+    US DBMF", which is close to the FX factor itself. On live `data/` through
+    2026-10-19 the line as traded runs +0.6 %/yr against US `DBMF` at a weekly
+    correlation of 0.79 (indicative, not the §4 procedure), against +3.3 %/yr
+    and 0.78 when multiplied by EURUSD. The P6 verdict and BLOCKED(DBMF_EU)
+    stand as recorded until the root is regenerated and the lanes are rerun —
+    an operator decision. No other line is affected: LQQ and MVEA resolve as
+    EUR, XSPS as GBX.

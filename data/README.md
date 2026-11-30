@@ -183,7 +183,7 @@ operator records a 5-session median at the London close in the last column.
 | IB01 | iShares $ Treasury Bond 0-1yr UCITS Acc (IE00BGSF1X88) | `LSE:IB01` | LSE | USD | MECHANICAL, P3 | 2019-02-22 | none | 2 | — |
 | MVEA | iShares Edge MSCI USA Min Vol UCITS (IE00BKVL7331) | `XETR:MVEA` | Xetra | EUR | SYNTHESIS leg (SYNB long) | 2020-04-23 | × EURUSD | 12 | — |
 | XSPS | Xtrackers S&P 500 Inverse Daily Swap 1C (LU0322251520) | `LSE:XSPS` | LSE | GBX (pence) | SYNTHESIS leg (SYNB short) | 2008-02-08 | × 0.01 × GBPUSD | 12 | — |
-| DBMF_EU | iMGP DBi Managed Futures UCITS (Euronext ticker `DBMF`) | `EURONEXT:DBMF` | Euronext Paris | EUR | FUNCTIONAL, P6 | 2025-03-17 | × EURUSD | 15 | — |
+| DBMF_EU | iMGP DBi Managed Futures UCITS (Euronext ticker `DBMF`) | `EURONEXT:DBMF` | Euronext Paris | USD (corrected 2026-11-30, was recorded EUR) | FUNCTIONAL, P6 | 2025-03-17 | none | 15 | — |
 | NDX | Nasdaq-100 price index | `NASDAQ:NDX` | — | USD | index, documentation only | 1985-01-31 | none | — | — |
 | EURUSD | euro spot | `FX_IDC:EURUSD` | — | — | FX single | 1971-01-03 | — | — | — |
 | GBPUSD | sterling spot | `FX_IDC:GBPUSD` | — | — | FX single | 1971-01-03 | — | — | — |
@@ -196,6 +196,14 @@ is therefore labelled D − 1, and `make_usd.py` joins the latest FX bar
 labelled **strictly before** the symbol's date: ~5.5 h after the London close
 (~6 h after Xetra's), the same-day offset the spec accepts. A same-date join
 would take the bar closing on D + 1 — a day of look-ahead.
+
+**DBMF_EU is a USD line.** It was recorded as EUR on 2026-09-02 and mapped to
+EURUSD in `fx_lines.json`; the downloader's `symbol_resolved` answer for
+`EURONEXT:DBMF` says `USD` (2026-11-30), as does its launch price of 100.1, so
+the entry was removed. The frozen `2026-09-02-net15-usd` root and its `-hc`
+derivative were built with the old map and still carry `DBMF_EU × EURUSD`;
+EU_SUBSTITUTE_SPEC §12 erratum 16 lists what that touches. `download.py` prints
+each line's currency on every run — the check for the next EU line.
 
 The TradingView symbol column carries the expected exchange prefixes; the
 operator confirms each exact string from the chart when the FX exports land.
