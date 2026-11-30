@@ -186,10 +186,13 @@ LIVE_PAIRS = sorted(p.stem for p in (LIVE_DIR / "unadjusted").glob("*.csv"))
 # double-adjusted one fails loudly. GLD is the zero-distribution exception
 # (asserted R == 1 exactly, not banded); BIL is the positive control at the
 # other end — nearly all of its return is distribution, its price near-flat.
+# GDE was re-measured on the 2026-11-30 refresh (3.28 before): its 2026-10-27
+# distribution — price 61.52 -> 54.10 with GLD and SPY up, ratio step +16.2 % —
+# nearly doubled the cumulative yield of a 4.7-year file.
 LIVE_YIELDS = {
-    "PDBC": 6.85, "HYG": 6.23, "DBMF": 5.80, "EDV": 4.85, "KMLM": 4.37,
-    "VNQ": 4.29, "LQD": 4.13, "VGK": 3.57, "UPAR": 3.54, "TLT": 3.44,
-    "GDE": 3.28, "AGG": 3.19, "TIP": 3.17, "BND": 3.16, "VEA": 3.01,
+    "PDBC": 6.85, "GDE": 6.30, "HYG": 6.23, "DBMF": 5.80, "EDV": 4.85,
+    "KMLM": 4.37, "VNQ": 4.29, "LQD": 4.13, "VGK": 3.57, "UPAR": 3.54,
+    "TLT": 3.44, "AGG": 3.19, "TIP": 3.17, "BND": 3.16, "VEA": 3.01,
     "NTSE": 2.85, "IEF": 2.81, "VEU": 2.77, "SCZ": 2.71, "NTSI": 2.71,
     "EFA": 2.67, "VWO": 2.61, "ACWX": 2.59, "RPAR": 2.48, "TMF": 2.13,
     "SHY": 1.90, "EEM": 1.90, "RSSB": 1.86, "SPY": 1.79, "VTI": 1.75,
