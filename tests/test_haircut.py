@@ -170,7 +170,7 @@ def test_generator_reproduces_the_committed_hc_root_byte_for_byte(tmp_path):
     produced = sorted(p.relative_to(out) for p in out.rglob("*") if p.is_file())
     committed = sorted(p.relative_to(HC) for p in HC.rglob("*") if p.is_file())
     assert produced == committed
-    assert len(produced) == 57 + 7 + 52 + 1  # adjusted/, index/, unadjusted/ (TQQQ's twin dropped), README
+    assert len(produced) == 57 + 7 + 53 + 1  # adjusted/, index/, unadjusted/ (TQQQ's twin dropped), README
     for rel in committed:
         assert filecmp.cmp(out / rel, HC / rel, shallow=False), rel
 

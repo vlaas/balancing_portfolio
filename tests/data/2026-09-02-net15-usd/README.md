@@ -18,7 +18,6 @@ from the parent.
 
 | symbol | fx | scale | bars | stale FX bars | first rate | last rate |
 |---|---|---|---|---|---|---|
-| DBMF_EU | EURUSD | 1 | 335 | 0 | 1.09209 | 1.15877 |
 | LQQ | EURUSD | 1 | 5134 | 1 | 1.2551 | 1.15877 |
 | MVEA | EURUSD | 1 | 1621 | 0 | 1.07773 | 1.15877 |
 | XSPS | GBPUSD | 0.01 | 4623 | 0 | 1.946 | 1.3481 |

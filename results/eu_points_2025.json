@@ -42,9 +42,9 @@
   "run": {
     "bundle": "eu_points_2025",
     "data_dir": "tests/data/2026-09-02-net15-usd",
-    "generated_at": "2026-09-02T21:44:54Z",
+    "generated_at": "2026-11-30T18:06:47Z",
     "git_dirty": true,
-    "git_sha": "d49a1b9b1e0f9ebea0c8e723c5565acb1f497737",
+    "git_sha": "bfb15c21c3ae740c3b5103f981dbe206427b2948",
     "schema_version": 4,
     "spec_path": "specs/eu_points_2025.json"
   },
@@ -256,181 +256,181 @@
   "strategies": [
     {
       "class": "VolTarget",
-      "correlation_to_benchmark": 0.37060953,
+      "correlation_to_benchmark": 0.37934399,
       "data": [
         "CNDX"
       ],
       "drawdowns": [
         {
-          "days": 86,
-          "depth": -0.16091169,
-          "peak": "2026-01-28",
+          "days": 177,
+          "depth": -0.16025027,
+          "peak": "2025-10-29",
           "recovery": "2026-04-24",
           "trough": "2026-03-30"
         },
         {
-          "days": 91,
-          "depth": -0.10177677,
-          "peak": "2025-10-29",
-          "recovery": "2026-01-28",
-          "trough": "2025-11-21"
-        },
-        {
           "days": null,
-          "depth": -0.08992115,
+          "depth": -0.08369222,
           "peak": "2026-06-02",
           "recovery": null,
           "trough": "2026-07-29"
         },
         {
           "days": 33,
-          "depth": -0.06886304,
+          "depth": -0.06763415,
           "peak": "2025-08-13",
           "recovery": "2025-09-15",
           "trough": "2025-08-20"
         },
         {
-          "days": 10,
-          "depth": -0.06352115,
-          "peak": "2025-07-29",
+          "days": 8,
+          "depth": -0.06243905,
+          "peak": "2025-07-31",
           "recovery": "2025-08-08",
           "trough": "2025-08-01"
+        },
+        {
+          "days": 12,
+          "depth": -0.04496299,
+          "peak": "2025-10-08",
+          "recovery": "2025-10-20",
+          "trough": "2025-10-14"
         }
       ],
       "exposure": {
         "CASH": {
-          "avg": 0.01226306,
+          "avg": 0.01102354,
           "avg_target": 0.0,
-          "max": 0.02326599,
-          "min": 0.00241665
+          "max": 0.02252528,
+          "min": 0.00224959
         },
         "DBMF_EU": {
-          "avg": 0.14286999,
+          "avg": 0.14347631,
           "avg_target": 0.13676062,
-          "max": 0.24815642,
-          "min": 0.04285013
+          "max": 0.24849022,
+          "min": 0.04540407
         },
         "MVEA": {
-          "avg": 0.24288642,
+          "avg": 0.24282083,
           "avg_target": 0.22565502,
           "max": 0.41230384,
-          "min": 0.0821629
+          "min": 0.08221024
         },
         "QQQ3": {
-          "avg": 0.40276064,
+          "avg": 0.40354705,
           "avg_target": 0.45295753,
-          "max": 0.79925397,
+          "max": 0.78603169,
           "min": 0.0
         },
         "XSPS": {
-          "avg": 0.19877222,
+          "avg": 0.19868635,
           "avg_target": 0.18462683,
           "max": 0.33749134,
-          "min": 0.06726532
+          "min": 0.06734819
         }
       },
       "imbalance": {
-        "avg_asset_deviation": 0.05077523,
-        "avg_misallocation": 0.05391286,
+        "avg_asset_deviation": 0.04989521,
+        "avg_misallocation": 0.05255751,
         "by_date": [
           {
             "date": "2025-03-17",
             "max_deviation": 0.27610304,
-            "misallocated": 0.27547278
+            "misallocated": 0.27547298
           },
           {
             "date": "2025-03-31",
             "max_deviation": 0.25806552,
-            "misallocated": 0.25803067
+            "misallocated": 0.25803103
           },
           {
             "date": "2025-04-30",
             "max_deviation": 0.25874189,
-            "misallocated": 0.25871509
+            "misallocated": 0.25871297
           },
           {
             "date": "2025-05-30",
-            "max_deviation": 0.00703958,
-            "misallocated": 0.01097071
+            "max_deviation": 0.00368324,
+            "misallocated": 0.00533157
           },
           {
             "date": "2025-06-30",
-            "max_deviation": 0.01316044,
-            "misallocated": 0.01825705
+            "max_deviation": 0.00744959,
+            "misallocated": 0.01312878
           },
           {
             "date": "2025-07-31",
-            "max_deviation": 0.00714987,
-            "misallocated": 0.00806315
+            "max_deviation": 0.01396831,
+            "misallocated": 0.01861544
           },
           {
             "date": "2025-08-29",
-            "max_deviation": 0.01513363,
-            "misallocated": 0.01933663
+            "max_deviation": 0.01097849,
+            "misallocated": 0.01720858
           },
           {
             "date": "2025-09-30",
-            "max_deviation": 0.014851,
-            "misallocated": 0.02346516
+            "max_deviation": 0.00940959,
+            "misallocated": 0.01452325
           },
           {
             "date": "2025-10-31",
-            "max_deviation": 0.01908505,
-            "misallocated": 0.0235046
+            "max_deviation": 0.01634908,
+            "misallocated": 0.01784607
           },
           {
             "date": "2025-11-28",
-            "max_deviation": 0.0076976,
-            "misallocated": 0.00853837
+            "max_deviation": 0.00544513,
+            "misallocated": 0.0105618
           },
           {
             "date": "2025-12-31",
-            "max_deviation": 0.00686299,
-            "misallocated": 0.01051962
+            "max_deviation": 0.00553889,
+            "misallocated": 0.00649193
           },
           {
             "date": "2026-01-30",
-            "max_deviation": 0.00477174,
-            "misallocated": 0.00956674
+            "max_deviation": 0.00457036,
+            "misallocated": 0.00530818
           },
           {
             "date": "2026-02-27",
-            "max_deviation": 0.00858213,
-            "misallocated": 0.01218753
+            "max_deviation": 0.00458908,
+            "misallocated": 0.00502579
           },
           {
             "date": "2026-03-31",
-            "max_deviation": 0.01260456,
-            "misallocated": 0.01776473
+            "max_deviation": 0.010326,
+            "misallocated": 0.01303487
           },
           {
             "date": "2026-04-30",
-            "max_deviation": 0.0151712,
-            "misallocated": 0.01700699
+            "max_deviation": 0.01206173,
+            "misallocated": 0.01484762
           },
           {
             "date": "2026-05-29",
-            "max_deviation": 0.01278477,
-            "misallocated": 0.01651649
+            "max_deviation": 0.0107375,
+            "misallocated": 0.0135509
           },
           {
             "date": "2026-06-30",
-            "max_deviation": 0.00450554,
-            "misallocated": 0.00482631
+            "max_deviation": 0.01802934,
+            "misallocated": 0.02266168
           },
           {
             "date": "2026-07-31",
-            "max_deviation": 0.00930151,
-            "misallocated": 0.01448232
+            "max_deviation": 0.0093759,
+            "misallocated": 0.01470508
           },
           {
             "date": "2026-08-31",
-            "max_deviation": 0.01311737,
-            "misallocated": 0.01711946
+            "max_deviation": 0.01258642,
+            "misallocated": 0.01353425
           }
         ],
         "max_asset_deviation": 0.27610304,
-        "max_misallocation": 0.27547278
+        "max_misallocation": 0.27547298
       },
       "indicators": {
         "CNDX": [
@@ -469,34 +469,34 @@
         "w_min": 0.0
       },
       "summary": {
-        "avg_asset_deviation": 0.05077523,
-        "avg_misallocation": 0.05391286,
+        "avg_asset_deviation": 0.04989521,
+        "avg_misallocation": 0.05255751,
         "best_year": {
-          "return": 0.25383196,
+          "return": 0.24014019,
           "year": 2025
         },
-        "cagr": 0.29828583,
-        "calmar": 1.85372376,
-        "fee_drag": 0.00717029,
-        "final_value": 25527.5037127,
+        "cagr": 0.29433716,
+        "calmar": 1.83673423,
+        "fee_drag": 0.00712293,
+        "final_value": 25507.41088349,
         "max_asset_deviation": 0.27610304,
-        "max_drawdown": -0.16091169,
-        "max_drawdown_days": 86,
-        "max_misallocation": 0.27547278,
-        "net_profit": 6527.5037127,
-        "net_profit_pct": 0.34355283,
-        "sharpe": 1.30476212,
-        "sortino": 1.92119423,
+        "max_drawdown": -0.16025027,
+        "max_drawdown_days": 177,
+        "max_misallocation": 0.27547298,
+        "net_profit": 6507.41088349,
+        "net_profit_pct": 0.34249531,
+        "sharpe": 1.29807353,
+        "sortino": 1.91308373,
         "total_contributed": 19000.0,
-        "total_fees": 136.23544591,
-        "traded_value": 99022.41650708,
-        "turnover": 1.9500409,
-        "volatility": 0.21236113,
+        "total_fees": 135.33568147,
+        "traded_value": 98373.80455788,
+        "turnover": 1.94892153,
+        "volatility": 0.21093242,
         "worst_year": {
-          "return": 0.16817918,
+          "return": 0.17582835,
           "year": 2026
         },
-        "xirr": 0.29635184
+        "xirr": 0.29547574
       },
       "weights": {
         "DBMF_EU": 0.05,
@@ -506,53 +506,53 @@
       },
       "yearly_returns": [
         {
-          "return": 0.25383196,
+          "return": 0.24014019,
           "year": 2025
         },
         {
-          "return": 0.16817918,
+          "return": 0.17582835,
           "year": 2026
         }
       ]
     },
     {
       "class": "VolTarget",
-      "correlation_to_benchmark": 0.3699491,
+      "correlation_to_benchmark": 0.3796068,
       "data": [
         "CNDX"
       ],
       "drawdowns": [
         {
           "days": 177,
-          "depth": -0.16306171,
+          "depth": -0.16166158,
           "peak": "2025-10-29",
           "recovery": "2026-04-24",
           "trough": "2026-03-30"
         },
         {
           "days": null,
-          "depth": -0.08981046,
+          "depth": -0.08823404,
           "peak": "2026-06-02",
           "recovery": null,
           "trough": "2026-07-29"
         },
         {
           "days": 33,
-          "depth": -0.06866262,
+          "depth": -0.06743871,
           "peak": "2025-08-13",
           "recovery": "2025-09-15",
           "trough": "2025-08-20"
         },
         {
-          "days": 10,
-          "depth": -0.06370166,
-          "peak": "2025-07-29",
+          "days": 8,
+          "depth": -0.06255128,
+          "peak": "2025-07-31",
           "recovery": "2025-08-08",
           "trough": "2025-08-01"
         },
         {
           "days": 12,
-          "depth": -0.04509154,
+          "depth": -0.04522292,
           "peak": "2025-10-08",
           "recovery": "2025-10-20",
           "trough": "2025-10-14"
@@ -560,138 +560,138 @@
       ],
       "exposure": {
         "CASH": {
-          "avg": 0.01203722,
+          "avg": 0.01098504,
           "avg_target": 0.0,
-          "max": 0.02123734,
-          "min": 0.00213202
+          "max": 0.02041678,
+          "min": 0.00072129
         },
         "DBMF_EU": {
-          "avg": 0.14307663,
+          "avg": 0.14350913,
           "avg_target": 0.13676062,
-          "max": 0.24832786,
-          "min": 0.04272517
+          "max": 0.24876535,
+          "min": 0.04527289
         },
         "MVEA": {
-          "avg": 0.26502724,
+          "avg": 0.26503369,
           "avg_target": 0.24616911,
-          "max": 0.449786,
-          "min": 0.0898122
+          "max": 0.44989677,
+          "min": 0.08992529
         },
         "QQQ3": {
-          "avg": 0.40279136,
+          "avg": 0.40344605,
           "avg_target": 0.45295753,
-          "max": 0.79692315,
+          "max": 0.78376068,
           "min": 0.0
         },
         "XSPS": {
-          "avg": 0.17662473,
+          "avg": 0.17658246,
           "avg_target": 0.16411274,
-          "max": 0.29974438,
-          "min": 0.05981843
+          "max": 0.29981459,
+          "min": 0.05984437
         }
       },
       "imbalance": {
-        "avg_asset_deviation": 0.0508111,
-        "avg_misallocation": 0.05366129,
+        "avg_asset_deviation": 0.04980257,
+        "avg_misallocation": 0.05256028,
         "by_date": [
           {
             "date": "2025-03-17",
             "max_deviation": 0.27610304,
-            "misallocated": 0.27547317
+            "misallocated": 0.27547337
           },
           {
             "date": "2025-03-31",
             "max_deviation": 0.25806552,
-            "misallocated": 0.2580301
+            "misallocated": 0.25803047
           },
           {
             "date": "2025-04-30",
             "max_deviation": 0.25874189,
-            "misallocated": 0.25871528
+            "misallocated": 0.25871277
           },
           {
             "date": "2025-05-30",
-            "max_deviation": 0.00788782,
-            "misallocated": 0.01216622
+            "max_deviation": 0.00452733,
+            "misallocated": 0.00650581
           },
           {
             "date": "2025-06-30",
-            "max_deviation": 0.01446327,
-            "misallocated": 0.01979431
+            "max_deviation": 0.00876506,
+            "misallocated": 0.01415248
           },
           {
             "date": "2025-07-31",
-            "max_deviation": 0.00727483,
-            "misallocated": 0.01031721
+            "max_deviation": 0.01623932,
+            "misallocated": 0.02080678
           },
           {
             "date": "2025-08-29",
-            "max_deviation": 0.01655438,
-            "misallocated": 0.02164117
+            "max_deviation": 0.01239905,
+            "misallocated": 0.01904679
           },
           {
             "date": "2025-09-30",
-            "max_deviation": 0.01683565,
-            "misallocated": 0.0173518
+            "max_deviation": 0.01139076,
+            "misallocated": 0.01621899
           },
           {
             "date": "2025-10-31",
-            "max_deviation": 0.00473867,
-            "misallocated": 0.00536757
+            "max_deviation": 0.01758271,
+            "misallocated": 0.01871444
           },
           {
             "date": "2025-11-28",
-            "max_deviation": 0.00847065,
-            "misallocated": 0.00936856
+            "max_deviation": 0.00612771,
+            "misallocated": 0.01232917
           },
           {
             "date": "2025-12-31",
-            "max_deviation": 0.00819938,
-            "misallocated": 0.01203716
+            "max_deviation": 0.00572122,
+            "misallocated": 0.00846115
           },
           {
             "date": "2026-01-30",
-            "max_deviation": 0.00543652,
-            "misallocated": 0.01033638
+            "max_deviation": 0.00495782,
+            "misallocated": 0.00695904
           },
           {
             "date": "2026-02-27",
-            "max_deviation": 0.00952615,
-            "misallocated": 0.01332208
+            "max_deviation": 0.00612253,
+            "misallocated": 0.00737556
           },
           {
             "date": "2026-03-31",
-            "max_deviation": 0.01243151,
-            "misallocated": 0.01751769
+            "max_deviation": 0.01062173,
+            "misallocated": 0.01345504
           },
           {
             "date": "2026-04-30",
-            "max_deviation": 0.01611932,
-            "misallocated": 0.018546
+            "max_deviation": 0.01347547,
+            "misallocated": 0.01672589
           },
           {
             "date": "2026-05-29",
-            "max_deviation": 0.01399997,
-            "misallocated": 0.0181699
+            "max_deviation": 0.0123018,
+            "misallocated": 0.01571938
           },
           {
             "date": "2026-06-30",
-            "max_deviation": 0.00496717,
-            "misallocated": 0.00587905
+            "max_deviation": 0.0003966,
+            "misallocated": 0.0008472
           },
           {
             "date": "2026-07-31",
-            "max_deviation": 0.01019244,
-            "misallocated": 0.01559438
+            "max_deviation": 0.00927467,
+            "misallocated": 0.01461413
           },
           {
             "date": "2026-08-31",
-            "max_deviation": 0.01540263,
-            "misallocated": 0.01993652
+            "max_deviation": 0.01343462,
+            "misallocated": 0.01449689
           }
         ],
         "max_asset_deviation": 0.27610304,
-        "max_misallocation": 0.27547317
+        "max_misallocation": 0.27547337
       },
       "indicators": {
         "CNDX": [
@@ -730,34 +730,34 @@
         "w_min": 0.0
       },
       "summary": {
-        "avg_asset_deviation": 0.0508111,
-        "avg_misallocation": 0.05366129,
+        "avg_asset_deviation": 0.04980257,
+        "avg_misallocation": 0.05256028,
         "best_year": {
-          "return": 0.25690436,
+          "return": 0.24483233,
           "year": 2025
         },
-        "cagr": 0.30330618,
-        "calmar": 1.86006998,
-        "fee_drag": 0.00710272,
-        "final_value": 25645.40471086,
+        "cagr": 0.29666786,
+        "calmar": 1.83511663,
+        "fee_drag": 0.00708595,
+        "final_value": 25545.44049321,
         "max_asset_deviation": 0.27610304,
-        "max_drawdown": -0.16306171,
+        "max_drawdown": -0.16166158,
         "max_drawdown_days": 177,
-        "max_misallocation": 0.27547317,
-        "net_profit": 6645.40471086,
-        "net_profit_pct": 0.34975814,
-        "sharpe": 1.30728111,
-        "sortino": 1.92615711,
+        "max_misallocation": 0.27547337,
+        "net_profit": 6545.44049321,
+        "net_profit_pct": 0.34449687,
+        "sharpe": 1.29434044,
+        "sortino": 1.90705745,
         "total_contributed": 19000.0,
-        "total_fees": 134.95164795,
-        "traded_value": 98184.19186808,
-        "turnover": 1.92925045,
-        "volatility": 0.21531238,
+        "total_fees": 134.63311427,
+        "traded_value": 97932.29814131,
+        "turnover": 1.93554524,
+        "volatility": 0.2132798,
         "worst_year": {
-          "return": 0.17191767,
+          "return": 0.17448144,
           "year": 2026
         },
-        "xirr": 0.30148861
+        "xirr": 0.29713376
       },
       "weights": {
         "DBMF_EU": 0.05,
@@ -767,192 +767,192 @@
       },
       "yearly_returns": [
         {
-          "return": 0.25690436,
+          "return": 0.24483233,
           "year": 2025
         },
         {
-          "return": 0.17191767,
+          "return": 0.17448144,
           "year": 2026
         }
       ]
     },
     {
       "class": "VolTarget",
-      "correlation_to_benchmark": 0.36978906,
+      "correlation_to_benchmark": 0.37952585,
       "data": [
         "CNDX"
       ],
       "drawdowns": [
         {
-          "days": 86,
-          "depth": -0.15907934,
-          "peak": "2026-01-28",
+          "days": 177,
+          "depth": -0.15735252,
+          "peak": "2025-10-29",
           "recovery": "2026-04-24",
           "trough": "2026-03-30"
         },
         {
-          "days": 91,
-          "depth": -0.10114686,
-          "peak": "2025-10-29",
-          "recovery": "2026-01-28",
-          "trough": "2025-11-21"
-        },
-        {
           "days": null,
-          "depth": -0.08533152,
-          "peak": "2026-06-02",
+          "depth": -0.0837655,
+          "peak": "2026-06-03",
           "recovery": null,
           "trough": "2026-07-29"
         },
         {
           "days": 33,
-          "depth": -0.06740329,
+          "depth": -0.06783297,
           "peak": "2025-08-13",
           "recovery": "2025-09-15",
           "trough": "2025-08-20"
         },
         {
-          "days": 10,
-          "depth": -0.06174661,
-          "peak": "2025-07-29",
+          "days": 8,
+          "depth": -0.06232831,
+          "peak": "2025-07-31",
           "recovery": "2025-08-08",
           "trough": "2025-08-01"
+        },
+        {
+          "days": 12,
+          "depth": -0.04470117,
+          "peak": "2025-10-08",
+          "recovery": "2025-10-20",
+          "trough": "2025-10-14"
         }
       ],
       "exposure": {
         "CASH": {
-          "avg": 0.01304447,
+          "avg": 0.01146367,
           "avg_target": 0.0,
-          "max": 0.02495635,
-          "min": 0.00260136
+          "max": 0.02162659,
+          "min": 0.00235028
         },
         "DBMF_EU": {
-          "avg": 0.14309094,
+          "avg": 0.14371439,
           "avg_target": 0.13676062,
-          "max": 0.24798806,
-          "min": 0.04297648
+          "max": 0.24822016,
+          "min": 0.04553752
         },
         "MVEA": {
-          "avg": 0.22077068,
+          "avg": 0.22075031,
           "avg_target": 0.20514093,
-          "max": 0.37491568,
-          "min": 0.07446985
+          "max": 0.37493995,
+          "min": 0.0744528
         },
         "QQQ3": {
-          "avg": 0.40176674,
+          "avg": 0.40278879,
           "avg_target": 0.45295753,
-          "max": 0.78205914,
+          "max": 0.78834192,
           "min": 0.0
         },
         "XSPS": {
-          "avg": 0.22087939,
+          "avg": 0.22083656,
           "avg_target": 0.20514093,
-          "max": 0.37495961,
-          "min": 0.07475702
+          "max": 0.37493693,
+          "min": 0.07489809
         }
       },
       "imbalance": {
-        "avg_asset_deviation": 0.05123971,
-        "avg_misallocation": 0.05466376,
+        "avg_asset_deviation": 0.05025413,
+        "avg_misallocation": 0.05300413,
         "by_date": [
           {
             "date": "2025-03-17",
             "max_deviation": 0.27610304,
-            "misallocated": 0.27547282
+            "misallocated": 0.27547302
           },
           {
             "date": "2025-03-31",
             "max_deviation": 0.25806552,
-            "misallocated": 0.25803082
+            "misallocated": 0.25803078
           },
           {
             "date": "2025-04-30",
             "max_deviation": 0.25874189,
-            "misallocated": 0.25871489
+            "misallocated": 0.25871356
           },
           {
             "date": "2025-05-30",
-            "max_deviation": 0.00618308,
-            "misallocated": 0.01049147
+            "max_deviation": 0.00282867,
+            "misallocated": 0.00413593
           },
           {
             "date": "2025-06-30",
-            "max_deviation": 0.01184228,
-            "misallocated": 0.01669498
+            "max_deviation": 0.00611964,
+            "misallocated": 0.01090604
           },
           {
             "date": "2025-07-31",
-            "max_deviation": 0.01794086,
-            "misallocated": 0.02534693
+            "max_deviation": 0.01165808,
+            "misallocated": 0.01637827
           },
           {
             "date": "2025-08-29",
-            "max_deviation": 0.01384691,
-            "misallocated": 0.0177608
+            "max_deviation": 0.00953315,
+            "misallocated": 0.0153267
           },
           {
             "date": "2025-09-30",
-            "max_deviation": 0.01305144,
-            "misallocated": 0.02110765
+            "max_deviation": 0.00739633,
+            "misallocated": 0.01184765
           },
           {
             "date": "2025-10-31",
-            "max_deviation": 0.01795115,
-            "misallocated": 0.0220353
+            "max_deviation": 0.01508907,
+            "misallocated": 0.01563371
           },
           {
             "date": "2025-11-28",
-            "max_deviation": 0.00644621,
-            "misallocated": 0.00683282
+            "max_deviation": 0.00502388,
+            "misallocated": 0.00861339
           },
           {
             "date": "2025-12-31",
-            "max_deviation": 0.00476044,
-            "misallocated": 0.00797078
+            "max_deviation": 0.01610962,
+            "misallocated": 0.02136968
           },
           {
             "date": "2026-01-30",
-            "max_deviation": 0.00441166,
-            "misallocated": 0.00767649
+            "max_deviation": 0.0166701,
+            "misallocated": 0.02052583
           },
           {
             "date": "2026-02-27",
-            "max_deviation": 0.00716252,
-            "misallocated": 0.01052941
+            "max_deviation": 0.0037867,
+            "misallocated": 0.00451005
           },
           {
             "date": "2026-03-31",
-            "max_deviation": 0.01240223,
-            "misallocated": 0.01747811
+            "max_deviation": 0.01061469,
+            "misallocated": 0.01344706
           },
           {
             "date": "2026-04-30",
-            "max_deviation": 0.01384596,
-            "misallocated": 0.01558387
+            "max_deviation": 0.01121652,
+            "misallocated": 0.01382833
           },
           {
             "date": "2026-05-29",
-            "max_deviation": 0.01128866,
-            "misallocated": 0.01416988
+            "max_deviation": 0.0095983,
+            "misallocated": 0.01198539
           },
           {
             "date": "2026-06-30",
-            "max_deviation": 0.01771054,
-            "misallocated": 0.02188604
+            "max_deviation": 0.01733273,
+            "misallocated": 0.02176294
           },
           {
             "date": "2026-07-31",
-            "max_deviation": 0.00945842,
-            "misallocated": 0.01451555
+            "max_deviation": 0.00855579,
+            "misallocated": 0.01383318
           },
           {
             "date": "2026-08-31",
-            "max_deviation": 0.01234175,
-            "misallocated": 0.01631291
+            "max_deviation": 0.01038483,
+            "misallocated": 0.01075692
           }
         ],
         "max_asset_deviation": 0.27610304,
-        "max_misallocation": 0.27547282
+        "max_misallocation": 0.27547302
       },
       "indicators": {
         "CNDX": [
@@ -991,34 +991,34 @@
         "w_min": 0.0
       },
       "summary": {
-        "avg_asset_deviation": 0.05123971,
-        "avg_misallocation": 0.05466376,
+        "avg_asset_deviation": 0.05025413,
+        "avg_misallocation": 0.05300413,
         "best_year": {
-          "return": 0.24943002,
+          "return": 0.23544034,
           "year": 2025
         },
-        "cagr": 0.29615737,
-        "calmar": 1.86169596,
-        "fee_drag": 0.00718533,
-        "final_value": 25493.51833064,
+        "cagr": 0.289463,
+        "calmar": 1.83958283,
+        "fee_drag": 0.00711251,
+        "final_value": 25395.44894246,
         "max_asset_deviation": 0.27610304,
-        "max_drawdown": -0.15907934,
-        "max_drawdown_days": 86,
-        "max_misallocation": 0.27547282,
-        "net_profit": 6493.51833064,
-        "net_profit_pct": 0.34176412,
-        "sharpe": 1.31247265,
-        "sortino": 1.93445535,
+        "max_drawdown": -0.15735252,
+        "max_drawdown_days": 177,
+        "max_misallocation": 0.27547302,
+        "net_profit": 6395.44894246,
+        "net_profit_pct": 0.33660258,
+        "sharpe": 1.29387933,
+        "sortino": 1.90600023,
         "total_contributed": 19000.0,
-        "total_fees": 136.52124905,
-        "traded_value": 99185.36704315,
-        "turnover": 1.95760889,
-        "volatility": 0.2094206,
+        "total_fees": 135.13773119,
+        "traded_value": 98215.66599036,
+        "turnover": 1.95035433,
+        "volatility": 0.20835498,
         "worst_year": {
-          "return": 0.16948609,
+          "return": 0.17380883,
           "year": 2026
         },
-        "xirr": 0.29486988
+        "xirr": 0.29059029
       },
       "weights": {
         "DBMF_EU": 0.05,
@@ -1028,11 +1028,11 @@
       },
       "yearly_returns": [
         {
-          "return": 0.24943002,
+          "return": 0.23544034,
           "year": 2025
         },
         {
-          "return": 0.16948609,
+          "return": 0.17380883,
           "year": 2026
         }
       ]
@@ -1292,175 +1292,175 @@
     },
     {
       "class": "VolTarget",
-      "correlation_to_benchmark": 0.38514121,
+      "correlation_to_benchmark": 0.40267353,
       "data": [
         "CNDX"
       ],
       "drawdowns": [
         {
-          "days": 85,
-          "depth": -0.1702108,
+          "days": 84,
+          "depth": -0.1602697,
           "peak": "2026-01-28",
-          "recovery": "2026-04-23",
+          "recovery": "2026-04-22",
           "trough": "2026-03-30"
         },
         {
-          "days": 90,
-          "depth": -0.11366849,
+          "days": 91,
+          "depth": -0.11032909,
           "peak": "2025-10-29",
-          "recovery": "2026-01-27",
+          "recovery": "2026-01-28",
           "trough": "2025-11-21"
         },
         {
           "days": null,
-          "depth": -0.11049029,
+          "depth": -0.1063072,
           "peak": "2026-06-02",
           "recovery": null,
           "trough": "2026-07-29"
         },
         {
           "days": 30,
-          "depth": -0.07003643,
+          "depth": -0.07092539,
           "peak": "2025-08-13",
           "recovery": "2025-09-12",
           "trough": "2025-08-20"
         },
         {
-          "days": 11,
-          "depth": -0.06505412,
-          "peak": "2025-07-28",
+          "days": 8,
+          "depth": -0.06514108,
+          "peak": "2025-07-31",
           "recovery": "2025-08-08",
           "trough": "2025-08-01"
         }
       ],
       "exposure": {
         "CASH": {
-          "avg": 0.01255071,
+          "avg": 0.01407802,
           "avg_target": 0.0,
-          "max": 0.01950672,
-          "min": 0.00537232
+          "max": 0.02657879,
+          "min": 0.00355649
         },
         "DBMF_EU": {
-          "avg": 0.29112388,
+          "avg": 0.29069935,
           "avg_target": 0.27352123,
-          "max": 0.49914604,
-          "min": 0.09849606
+          "max": 0.49750247,
+          "min": 0.09520577
         },
         "IB01": {
-          "avg": 0.29119541,
+          "avg": 0.29025619,
           "avg_target": 0.27352123,
           "max": 0.494328,
-          "min": 0.09716284
+          "min": 0.09896924
         },
         "QQQ3": {
-          "avg": 0.40476863,
+          "avg": 0.40460202,
           "avg_target": 0.45295753,
-          "max": 0.78416176,
+          "max": 0.79874054,
           "min": 0.0
         }
       },
       "imbalance": {
-        "avg_asset_deviation": 0.04938238,
-        "avg_misallocation": 0.05286631,
+        "avg_asset_deviation": 0.04922454,
+        "avg_misallocation": 0.05379417,
         "by_date": [
           {
             "date": "2025-03-17",
             "max_deviation": 0.27610304,
-            "misallocated": 0.27568465
+            "misallocated": 0.27568574
           },
           {
             "date": "2025-03-31",
             "max_deviation": 0.25806552,
-            "misallocated": 0.25803993
+            "misallocated": 0.25804181
           },
           {
             "date": "2025-04-30",
             "max_deviation": 0.25874189,
-            "misallocated": 0.2587312
+            "misallocated": 0.25872611
           },
           {
             "date": "2025-05-30",
-            "max_deviation": 0.00652518,
-            "misallocated": 0.00820121
+            "max_deviation": 0.01225956,
+            "misallocated": 0.02705138
           },
           {
             "date": "2025-06-30",
-            "max_deviation": 0.01400754,
-            "misallocated": 0.01644968
+            "max_deviation": 0.0039191,
+            "misallocated": 0.00540267
           },
           {
             "date": "2025-07-31",
-            "max_deviation": 0.01583824,
-            "misallocated": 0.01984303
+            "max_deviation": 0.00479423,
+            "misallocated": 0.00673867
           },
           {
             "date": "2025-08-29",
-            "max_deviation": 0.00342735,
-            "misallocated": 0.0056866
+            "max_deviation": 0.00816033,
+            "misallocated": 0.01921376
           },
           {
             "date": "2025-09-30",
-            "max_deviation": 0.01361973,
-            "misallocated": 0.01589713
+            "max_deviation": 0.01778758,
+            "misallocated": 0.02447462
           },
           {
             "date": "2025-10-31",
-            "max_deviation": 0.00863629,
-            "misallocated": 0.016843
+            "max_deviation": 0.01850626,
+            "misallocated": 0.02090118
           },
           {
             "date": "2025-11-28",
-            "max_deviation": 0.01504509,
-            "misallocated": 0.01713075
+            "max_deviation": 0.00672668,
+            "misallocated": 0.01128481
           },
           {
             "date": "2025-12-31",
-            "max_deviation": 0.00679376,
-            "misallocated": 0.01268073
+            "max_deviation": 0.00381036,
+            "misallocated": 0.007014
           },
           {
             "date": "2026-01-30",
-            "max_deviation": 0.00399409,
-            "misallocated": 0.00765321
+            "max_deviation": 0.00622537,
+            "misallocated": 0.01262403
           },
           {
             "date": "2026-02-27",
-            "max_deviation": 0.00842645,
-            "misallocated": 0.01724648
+            "max_deviation": 0.01326456,
+            "misallocated": 0.02305093
           },
           {
             "date": "2026-03-31",
-            "max_deviation": 0.00524339,
-            "misallocated": 0.00790597
+            "max_deviation": 0.00491837,
+            "misallocated": 0.00877698
           },
           {
             "date": "2026-04-30",
-            "max_deviation": 0.01216532,
-            "misallocated": 0.01524141
+            "max_deviation": 0.00561114,
+            "misallocated": 0.01238228
           },
           {
             "date": "2026-05-29",
-            "max_deviation": 0.00532718,
-            "misallocated": 0.01231983
+            "max_deviation": 0.01835677,
+            "misallocated": 0.02258107
           },
           {
             "date": "2026-06-30",
-            "max_deviation": 0.00369843,
-            "misallocated": 0.00794007
+            "max_deviation": 0.00227806,
+            "misallocated": 0.00365461
           },
           {
             "date": "2026-07-31",
-            "max_deviation": 0.01264062,
-            "misallocated": 0.01848932
+            "max_deviation": 0.01039591,
+            "misallocated": 0.01499035
           },
           {
             "date": "2026-08-31",
-            "max_deviation": 0.00996607,
-            "misallocated": 0.01247567
+            "max_deviation": 0.00534153,
+            "misallocated": 0.00949417
           }
         ],
         "max_asset_deviation": 0.27610304,
-        "max_misallocation": 0.27568465
+        "max_misallocation": 0.27568574
       },
       "indicators": {
         "CNDX": [
@@ -1498,34 +1498,34 @@
         "w_min": 0.0
       },
       "summary": {
-        "avg_asset_deviation": 0.04938238,
-        "avg_misallocation": 0.05286631,
+        "avg_asset_deviation": 0.04922454,
+        "avg_misallocation": 0.05379417,
         "best_year": {
-          "return": 0.34863115,
+          "return": 0.31081385,
           "year": 2025
         },
-        "cagr": 0.37481756,
-        "calmar": 2.20207858,
-        "fee_drag": 0.00618112,
-        "final_value": 27088.89055372,
+        "cagr": 0.35824298,
+        "calmar": 2.2352508,
+        "fee_drag": 0.00613318,
+        "final_value": 26841.07234152,
         "max_asset_deviation": 0.27610304,
-        "max_drawdown": -0.1702108,
-        "max_drawdown_days": 85,
-        "max_misallocation": 0.27568465,
-        "net_profit": 8088.89055372,
-        "net_profit_pct": 0.42573108,
-        "sharpe": 1.45938811,
-        "sortino": 2.17283461,
+        "max_drawdown": -0.1602697,
+        "max_drawdown_days": 84,
+        "max_misallocation": 0.27568574,
+        "net_profit": 7841.07234152,
+        "net_profit_pct": 0.41268802,
+        "sharpe": 1.42950856,
+        "sortino": 2.12062526,
         "total_contributed": 19000.0,
-        "total_fees": 117.44135168,
-        "traded_value": 102625.1037885,
-        "turnover": 1.91101885,
-        "volatility": 0.23096812,
+        "total_fees": 116.530394,
+        "traded_value": 101718.14,
+        "turnover": 1.9232351,
+        "volatility": 0.226867,
         "worst_year": {
-          "return": 0.18092634,
+          "return": 0.19364085,
           "year": 2026
         },
-        "xirr": 0.36383994
+        "xirr": 0.35320487
       },
       "weights": {
         "DBMF_EU": 0.1,
@@ -1534,180 +1534,180 @@
       },
       "yearly_returns": [
         {
-          "return": 0.34863115,
+          "return": 0.31081385,
           "year": 2025
         },
         {
-          "return": 0.18092634,
+          "return": 0.19364085,
           "year": 2026
         }
       ]
     },
     {
       "class": "VolTarget",
-      "correlation_to_benchmark": 0.34147425,
+      "correlation_to_benchmark": 0.37775425,
       "data": [
         "CNDX"
       ],
       "drawdowns": [
         {
-          "days": 85,
-          "depth": -0.17495849,
+          "days": 84,
+          "depth": -0.1589661,
           "peak": "2026-01-28",
-          "recovery": "2026-04-23",
+          "recovery": "2026-04-22",
           "trough": "2026-03-30"
         },
         {
-          "days": 89,
-          "depth": -0.11731148,
+          "days": 90,
+          "depth": -0.11433633,
           "peak": "2025-10-29",
-          "recovery": "2026-01-26",
+          "recovery": "2026-01-27",
           "trough": "2025-11-21"
         },
         {
           "days": null,
-          "depth": -0.11448215,
+          "depth": -0.10810911,
           "peak": "2026-06-02",
           "recovery": null,
           "trough": "2026-07-29"
         },
         {
-          "days": 14,
-          "depth": -0.07273997,
-          "peak": "2025-07-25",
-          "recovery": "2025-08-08",
-          "trough": "2025-08-01"
-        },
-        {
           "days": 29,
-          "depth": -0.07176805,
+          "depth": -0.07202475,
           "peak": "2025-08-13",
           "recovery": "2025-09-11",
           "trough": "2025-08-20"
+        },
+        {
+          "days": 11,
+          "depth": -0.06769105,
+          "peak": "2025-07-28",
+          "recovery": "2025-08-08",
+          "trough": "2025-08-01"
         }
       ],
       "exposure": {
         "CASH": {
-          "avg": 0.01138207,
+          "avg": 0.00864188,
           "avg_target": 0.0,
-          "max": 0.02127991,
-          "min": 0.00123939
+          "max": 0.01779637,
+          "min": 0.0019749
         },
         "DBMF_EU": {
-          "avg": 0.58543111,
+          "avg": 0.58522181,
           "avg_target": 0.54704247,
-          "max": 0.99752923,
-          "min": 0.1930046
+          "max": 0.99407052,
+          "min": 0.19704738
         },
         "QQQ3": {
-          "avg": 0.40269917,
+          "avg": 0.40564668,
           "avg_target": 0.45295753,
-          "max": 0.78658133,
+          "max": 0.79596269,
           "min": 0.0
         }
       },
       "imbalance": {
-        "avg_asset_deviation": 0.05025836,
-        "avg_misallocation": 0.05285274,
+        "avg_asset_deviation": 0.04754325,
+        "avg_misallocation": 0.04973914,
         "by_date": [
           {
             "date": "2025-03-17",
             "max_deviation": 0.27610304,
-            "misallocated": 0.27535694
+            "misallocated": 0.27535979
           },
           {
             "date": "2025-03-31",
             "max_deviation": 0.25806552,
-            "misallocated": 0.25803425
+            "misallocated": 0.25802971
           },
           {
             "date": "2025-04-30",
             "max_deviation": 0.25874189,
-            "misallocated": 0.25870448
+            "misallocated": 0.25870769
           },
           {
             "date": "2025-05-30",
-            "max_deviation": 0.00649964,
-            "misallocated": 0.00711158
+            "max_deviation": 0.0115147,
+            "misallocated": 0.01839471
           },
           {
             "date": "2025-06-30",
-            "max_deviation": 0.00875679,
-            "misallocated": 0.01475058
+            "max_deviation": 0.00299833,
+            "misallocated": 0.00545958
           },
           {
             "date": "2025-07-31",
-            "max_deviation": 0.01341867,
-            "misallocated": 0.01999553
+            "max_deviation": 0.00403731,
+            "misallocated": 0.00655999
           },
           {
             "date": "2025-08-29",
-            "max_deviation": 0.01093912,
-            "misallocated": 0.0179511
+            "max_deviation": 0.00976711,
+            "misallocated": 0.01359142
           },
           {
             "date": "2025-09-30",
-            "max_deviation": 0.01682404,
-            "misallocated": 0.02150108
+            "max_deviation": 0.00896514,
+            "misallocated": 0.01036516
           },
           {
             "date": "2025-10-31",
-            "max_deviation": 0.00630702,
-            "misallocated": 0.00806268
+            "max_deviation": 0.00955228,
+            "misallocated": 0.01143461
           },
           {
             "date": "2025-11-28",
-            "max_deviation": 0.01503265,
-            "misallocated": 0.01946282
+            "max_deviation": 0.00171732,
+            "misallocated": 0.0020017
           },
           {
             "date": "2025-12-31",
-            "max_deviation": 0.01559536,
-            "misallocated": 0.01833128
+            "max_deviation": 0.00235726,
+            "misallocated": 0.00356643
           },
           {
             "date": "2026-01-30",
-            "max_deviation": 0.00657209,
-            "misallocated": 0.0124586
+            "max_deviation": 0.00445592,
+            "misallocated": 0.00794749
           },
           {
             "date": "2026-02-27",
-            "max_deviation": 0.01225751,
-            "misallocated": 0.01305936
+            "max_deviation": 0.00774865,
+            "misallocated": 0.01218506
           },
           {
             "date": "2026-03-31",
-            "max_deviation": 0.00919114,
-            "misallocated": 0.00907112
+            "max_deviation": 0.01191222,
+            "misallocated": 0.01179418
           },
           {
             "date": "2026-04-30",
-            "max_deviation": 0.00172381,
-            "misallocated": 0.00307725
+            "max_deviation": 0.0037007,
+            "misallocated": 0.00492065
           },
           {
             "date": "2026-05-29",
-            "max_deviation": 0.00659333,
-            "misallocated": 0.00825968
+            "max_deviation": 0.01179476,
+            "misallocated": 0.01538427
           },
           {
             "date": "2026-06-30",
-            "max_deviation": 0.01333661,
-            "misallocated": 0.01535763
+            "max_deviation": 0.00805445,
+            "misallocated": 0.01013698
           },
           {
             "date": "2026-07-31",
-            "max_deviation": 0.01292784,
-            "misallocated": 0.01629108
+            "max_deviation": 0.00515461,
+            "misallocated": 0.00915435
           },
           {
             "date": "2026-08-31",
-            "max_deviation": 0.00602276,
-            "misallocated": 0.00736494
+            "max_deviation": 0.00668055,
+            "misallocated": 0.01004981
           }
         ],
         "max_asset_deviation": 0.27610304,
-        "max_misallocation": 0.27535694
+        "max_misallocation": 0.27535979
       },
       "indicators": {
         "CNDX": [
@@ -1742,34 +1742,34 @@
         "w_min": 0.0
       },
       "summary": {
-        "avg_asset_deviation": 0.05025836,
-        "avg_misallocation": 0.05285274,
+        "avg_asset_deviation": 0.04754325,
+        "avg_misallocation": 0.04973914,
         "best_year": {
-          "return": 0.419792,
+          "return": 0.34893719,
           "year": 2025
         },
-        "cagr": 0.44378081,
-        "calmar": 2.53649205,
-        "fee_drag": 0.00847191,
-        "final_value": 28603.18585635,
+        "cagr": 0.40055355,
+        "calmar": 2.51974192,
+        "fee_drag": 0.00823741,
+        "final_value": 27814.34675004,
         "max_asset_deviation": 0.27610304,
-        "max_drawdown": -0.17495849,
-        "max_drawdown_days": 85,
-        "max_misallocation": 0.27535694,
-        "net_profit": 9603.18585635,
-        "net_profit_pct": 0.50543083,
-        "sharpe": 1.56401952,
-        "sortino": 2.34106673,
+        "max_drawdown": -0.1589661,
+        "max_drawdown_days": 84,
+        "max_misallocation": 0.27535979,
+        "net_profit": 8814.34675004,
+        "net_profit_pct": 0.46391299,
+        "sharpe": 1.48686246,
+        "sortino": 2.20066032,
         "total_contributed": 19000.0,
-        "total_fees": 160.96625666,
-        "traded_value": 107310.8377712,
-        "turnover": 1.91980517,
-        "volatility": 0.24877925,
+        "total_fees": 156.51084,
+        "traded_value": 104340.56,
+        "turnover": 1.92786556,
+        "volatility": 0.24037124,
         "worst_year": {
-          "return": 0.2049474,
+          "return": 0.21311023,
           "year": 2026
         },
-        "xirr": 0.42822817
+        "xirr": 0.39481278
       },
       "weights": {
         "DBMF_EU": 0.2,
@@ -1777,11 +1777,11 @@
       },
       "yearly_returns": [
         {
-          "return": 0.419792,
+          "return": 0.34893719,
           "year": 2025
         },
         {
-          "return": 0.2049474,
+          "return": 0.21311023,
           "year": 2026
         }
       ]

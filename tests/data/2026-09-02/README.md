@@ -17,8 +17,10 @@ VIX3M, NDX — no `unadjusted/` twin), two FX singles there too (EURUSD, GBPUSD)
 never read it, and no derivative copies it. No Pine SMA overlay columns; the
 header is `time,open,high,low,close,Volume`. Append-only, like every snapshot.
 
-Currency: MVEA, LQQ and DBMF_EU are EUR lines (Xetra / Euronext Paris), XSPS
-a GBX line (LSE, pence); the five other EU lines are USD (`data/README.md`,
+Currency: MVEA and LQQ are EUR lines (Xetra / Euronext Paris), XSPS a GBX
+line (LSE, pence); the six other EU lines are USD — DBMF_EU among them,
+recorded as EUR until 2026-11-30 (EU_SUBSTITUTE_SPEC §12 erratum 16;
+`data/README.md`,
 "EU lines — line registry"). The raw files are in their trading currency;
 the `-net15-usd` derivative converts them.
 

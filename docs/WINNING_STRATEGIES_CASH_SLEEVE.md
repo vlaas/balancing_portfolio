@@ -209,7 +209,8 @@ runner's own warning; the 2012 lane carries the weight.
   blend `SYNB = {MVEA: 0.55, XSPS: 0.45}` clears the pre-registered proxy bars
   for BTAL (corr 0.525, insurance +0.87 pp, E4 peak-to-trough −4.2 % against
   BTAL's −31.1 %). QQL3 fails on drift (−3.8 %/yr); DBMF_EU is not US DBMF's
-  twin (weekly corr 0.655, a 9.7 %/yr residual); nothing runs KMLM's mandate.
+  twin by its weekly bar (corr 0.721 against 0.90, a 7.0 %/yr residual); nothing
+  runs KMLM's mandate.
   The verdicts, a parallel column and not an edit to the three winners:
 
   | EU expression | verdict | direct lane 2020-04-23 → 2026-09-02 (base / flat-20) | CSPX |
@@ -232,8 +233,9 @@ runner's own warning; the 2012 lane carries the weight.
   twin moves each arm by 0.2–0.4 pp and no verdict.
 
   Open: whether `DBMF_EU` is US DBMF's twin once it has a record — 17 months
-  give corr 0.83 monthly and 0.66 weekly against a 0.90 bar, on a +5 %/yr
-  drift that says it is trading something else. **Not decidable before
+  give corr 0.97 monthly and 0.72 weekly against a 0.90 bar, on a +1 %/yr
+  drift (the 0.83 / 0.66 / +5 %/yr first recorded here came from converting a
+  USD line by EURUSD — EU_SUBSTITUTE_SPEC §12 erratum 16). **Not decidable before
   2028-03** — its first bar plus three years, the ≥ 36 months of overlap
   EU_SUBSTITUTE_SPEC §4.2 P6 asks for. Until then the EU expression of
   B75D25 is blocked at the managed-futures arm, and the EU answer is the flag

@@ -253,9 +253,10 @@ GOLDEN_ROWS = {
     "P3": ("quarterly", 29, 1.00526208, 0.95506755, 0.09234548, "PASS-BY-ERRATUM", "PASS"),
     "P4": ("quarterly", 63, 0.97918548, 0.97942306, 0.00030675, "FAIL", "FAIL"),
     "P5": ("quarterly", 63, 1.00469251, 0.98277252, -0.13596175, "FAIL", "FAIL"),
-    "P6": ("weekly", 75, 0.94648114, 0.42898342, 4.89624001, "FAIL", "FAIL"),
+    # P6 and P8 re-measured 2026-11-30 on DBMF_EU as the USD line it is (erratum 16).
+    "P6": ("weekly", 75, 0.82802039, 0.52008998, 0.95353492, "FAIL", "FAIL"),
     "P7": ("quarterly", 80, 2.02345753, 0.98582913, 8.29159235, "characterization", "characterization"),
-    "P8": ("quarterly", 5, -0.07871749, 0.01221914, 20.84556578, "documentation", "documentation"),
+    "P8": ("quarterly", 5, 0.43801069, 0.64080281, 16.55112034, "documentation", "documentation"),
 }
 
 
@@ -282,13 +283,14 @@ def test_golden_rows_on_the_frozen_root(frozen, pair_id):
 @ROOT
 def test_the_monthly_letter_is_the_close_gap_and_the_quarterly_reading_recovers(frozen):
     # §4.4: monthly R² ≈ 0.95 on every LSE line, quarterly ≥ 0.98; P6's weekly
-    # corr fails its bar on a 9.7 %/yr residual — a strategy difference, not
-    # the gap; P3 fails the two-sided drift bar by outperforming net-15 BIL.
+    # corr fails its bar on a 7.0 %/yr residual (9.7 before erratum 16 took the
+    # spurious EURUSD factor out); P3 fails the two-sided drift bar by
+    # outperforming net-15 BIL.
     p1, p3, p6 = (next(p for p in frozen["pairs"] if p["id"] == i) for i in ("P1", "P3", "P6"))
     assert p1["monthly"]["r2"] == pytest.approx(0.95451997, abs=1e-6)
     assert p1["monthly"]["alpha_yr"] == pytest.approx(1.68159075, abs=1e-6)  # attenuation bias
-    assert p6["weekly"]["corr"] == pytest.approx(0.65496826, abs=1e-6)
-    assert p6["weekly"]["resid_yr"] == pytest.approx(9.65936321, abs=1e-6)
+    assert p6["weekly"]["corr"] == pytest.approx(0.72117264, abs=1e-6)
+    assert p6["weekly"]["resid_yr"] == pytest.approx(7.03581038, abs=1e-6)
     assert p6["monthly"]["n"] == 17
     # P3: gross basis passes; the pre-registered net-15 basis fails by outperforming.
     assert p3["basis"] == "2026-09-02" and frozen["gross"] == "2026-09-02"

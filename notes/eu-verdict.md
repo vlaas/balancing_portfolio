@@ -10,15 +10,25 @@ DBMF_EU 15, `*` 15 bp per side) with the tastytrade map for US symbols,
 `cash_yield` 0.03, and the mandatory flat-20 twin of every lane · suite 1067
 → 1242 passed · no engine file is touched and `SCHEMA_VERSION` stays 4.
 
+**Correction, 2026-11-30 (EU_SUBSTITUTE_SPEC §12 erratum 16).** `DBMF_EU` is a
+USD line; this cycle converted it by EURUSD as if it were EUR. The `-usd` and
+`-hc` roots were regenerated without that factor, Phase 1 and all eleven lane
+runs were repeated, and the numbers below are the corrected ones: P6 and P8
+(§2), the eu-2025 lane (§4.3), prediction 5 and residual 5. Nothing else
+moved — the haircut map, the synthesis arm and the nine other lane results
+reproduce exactly — and no verdict changed: P6 still fails its weekly bar and
+EU-B75D25 stays BLOCKED(DBMF_EU). The reason did change: the +4.9 %/yr drift
+first recorded for P6 was the FX factor, not the fund.
+
 **Phase 1.** Of the seven registered substitutes, **QQQ3 passes** as TQQQ's
 twin (quarterly β 0.998, R² 0.985, drift −0.14 %/yr → h = 0.14), **IB01
 passes by erratum** as BIL's (drift +0.09 against gross BIL; +0.48 against
 the net-15 root it was pre-registered on, because an Irish accumulating fund
 does not pay the withholding the net-15 convention charges Treasury
 interest), **QQL3 fails** on drift (−3.78 %/yr, the physical-replication
-financing cost the memo warned about), **DBMF_EU fails** outright (weekly
-corr 0.655 with US DBMF, a 9.7 %/yr residual and a +4.9 %/yr drift — a
-different strategy, not the close gap), and **CSPX and CNDX fail the R² bar**
+financing cost the memo warned about), **DBMF_EU fails** its weekly bar (corr
+0.721 with US DBMF against 0.90, a 7.0 %/yr residual, drift +0.95 %/yr — see
+the correction above), and **CSPX and CNDX fail the R² bar**
 at 0.979 and 0.983 against 0.99 while passing β and drift (+0.00 / −0.14):
 the residual of the ~4.5 h London-to-New-York close gap, which the monthly
 bars of §4.2 measured wholesale (R² ≈ 0.95 on every LSE line, §4.4) and which
@@ -54,7 +64,8 @@ the five index series and the four macro series (the fresh post-close index
 exports were promoted, the twins deleted), and both passes of every US pair
 had run mid-session (re-exported after the close, all 57 anchors exact).
 `DBMF` had already been restored in `677133f`. Currency, operator-recorded:
-MVEA, LQQ and DBMF_EU are EUR lines, XSPS is GBX — so `fx_lines.json`
+MVEA and LQQ are EUR lines, XSPS is GBX (DBMF_EU, recorded as EUR at the
+time, is USD — the correction above) — so `fx_lines.json`
 carries a pence scale and `GBPUSD.csv` joined the FX singles. TradingView
 stamps an FX bar by its 17:00 New York open, so `make_usd.py` joins the bar
 labelled the day before (erratum 12); a same-date join would look a day
@@ -74,9 +85,9 @@ pre-registered; the monthly intercept reading is the letter of §4.2.
 | P3 on the net-15 basis | 29 | 1.1769 | 0.9508 | +0.48 | 0.24 | FAIL (outperforms) | — | erratum 13 |
 | P4 CSPX / SPY | 63 | 0.9792 | 0.9794 | +0.00 | 2.11 | **FAIL** (R²) | FAIL | benchmark as pre-written |
 | P5 CNDX / QQQ | 63 | 1.0047 | 0.9828 | −0.14 | 2.44 | **FAIL** (R²) | FAIL | signal as pre-written |
-| P6 DBMF_EU / DBMF (weekly) | 75 | 0.9465 | 0.4290 | +4.90 | 9.66 | **FAIL** (corr 0.655) | FAIL | MF slot unfilled |
+| P6 DBMF_EU / DBMF (weekly) | 75 | 0.8280 | 0.5201 | +0.95 | 7.04 | **FAIL** (corr 0.721) | FAIL | MF slot unfilled |
 | P7 LQQ_usd / QQQ | 80 | 2.0235 | 0.9858 | +8.29 | 4.80 | characterization | — | L = 2 confirmed, no adoption |
-| P8 DBMF_EU / KMLM | 5 | −0.0787 | 0.0122 | +20.85 | 7.11 | documentation | — | not KMLM's job |
+| P8 DBMF_EU / KMLM | 5 | 0.4380 | 0.6408 | +16.55 | 3.29 | documentation | — | not KMLM's job |
 
 Three readings. **The close gap is a constant ~3 % per period** (QQQ3's
 residual 11.4 %/yr monthly = 3.3 % per month, 7.4 %/yr quarterly = 3.7 % per
@@ -87,10 +98,11 @@ which the gap enters only at the window's ends, does not move. **P4/P5 fail
 by the gap's residual**, not by tracking: their annual R² is 0.993 / 0.997,
 their drift is the 15 % fund-level withholding to within 0.14 %/yr, and the
 benchmark choice moves no bar (CSPX 18.26 % against SPY 18.39 % CAGR on the
-direct lane). **P6's failure is real**: a 9.7 %/yr residual against the same
-manager's US fund on 75 weeks, +5 %/yr ahead of it, and quarterly n = 5 — the
-UCITS ETF is not a DBMF twin on this record, and its slot stays unfilled.
-Monthly n = 17 gives corr 0.83, the `Open:` line at 2028-03 stands.
+direct lane). **P6 fails on its weekly correlation alone**: 0.721 against
+0.90 on 75 weeks, with a 7.0 %/yr residual; β 0.83 and drift +0.95 %/yr are
+inside their bars, and the slot stays unfilled. Monthly n = 17 gives corr
+0.972 (β 1.04, drift +0.76) and quarterly n = 5 gives 0.976 — horizons the
+pre-registration does not let decide. The `Open:` line at 2028-03 stands.
 
 ## 3. Phase 2 — the synthesis arm (§5, `results/synb/synb.md`)
 
@@ -164,8 +176,8 @@ promotion.
 
 ### 4.3 eu-2025 lane, 2025-03-17 → 2026-09-02 — DOCUMENT-ONLY
 
-EU-B75D25 (SYNB75 + DBMF_EU25) 29.83 % / −16.09 %, `IB01 50 + DBMF_EU 50`
-37.48 % / −17.02 %, `DBMF_EU 100` 44.38 % / −17.50 %, SYNB100 26.71 % /
+EU-B75D25 (SYNB75 + DBMF_EU25) 29.43 % / −16.03 %, `IB01 50 + DBMF_EU 50`
+35.82 % / −16.03 %, `DBMF_EU 100` 40.06 % / −15.90 %, SYNB100 26.71 % /
 −16.43 %, CSPX 24.20 % / −13.08 %. Every arm beats CSPX on CAGR and none on
 drawdown; eighteen months of one rebound decide nothing (the RSSB lesson), and
 DBMF_EU failed its own validation.
@@ -224,8 +236,9 @@ EUR→USD conversion are excluded, as Wise's 45 bp is on the US side.
    ✅ **Confirmed**: CSPX / CNDX drift +0.00 / −0.14 %/yr against net-15 SPY /
    QQQ.
 5. *"The regression that matters (UCITS vs US DBMF) … at best PROVISIONAL
-   PASS."* ❌ **Falsified**: FAIL on every horizon; the UCITS ETF is not the
-   US fund's twin on this record.
+   PASS."* ❌ **Falsified** on the weekly horizon that decides (corr 0.721
+   against 0.90). The monthly and quarterly readings meet the bar's numbers
+   (corr 0.972 / 0.976, β 1.04 / 1.01, drift +0.76 / +0.81) on n = 17 and 5.
 6. *"P2 … expected FAIL on α (session −5.25)."* ✅ **Confirmed** (−3.78 on the
    quarterly drift).
 7. *"The eu-2020 lane contains E4 …"* ✅ **Confirmed** — and E4 is not the EU
@@ -250,9 +263,12 @@ EUR→USD conversion are excluded, as Wise's 45 bp is on the US side.
    ahead of QQQ on both lanes, with and without look-ahead. The gate is ten
    month-end numbers (MONTHLY_GATE_SPEC), and which ten matters more than the
    verdicts of this cycle assumed.
-5. **DBMF_EU is its own fund.** +5 %/yr ahead of US DBMF with a 9.7 %/yr
-   residual on 75 weeks; whatever it is, it is not a substitute, and the
-   `Open:` line at 2028-03 is about a different question than the memo posed.
+5. **DBMF_EU was measured in the wrong currency.** The "+5 %/yr ahead of US
+   DBMF" of the first run was EURUSD, not the fund (erratum 16). As the USD
+   line it is, it drifts +0.95 %/yr with a 7.0 %/yr weekly residual and still
+   fails the weekly correlation bar; the `Open:` line at 2028-03 is the
+   question the memo posed. A line's currency is now read from the
+   downloader's `symbol_resolved` output, not from the chart.
 6. **TradingView's FX bars are stamped by their open.** A same-date join of an
    FX_IDC daily bar looks a day ahead; the alignment test (monthly R² of the
    converted lines against their references) says so as loudly as the Brexit

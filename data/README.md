@@ -201,8 +201,8 @@ would take the bar closing on D + 1 — a day of look-ahead.
 EURUSD in `fx_lines.json`; the downloader's `symbol_resolved` answer for
 `EURONEXT:DBMF` says `USD` (2026-11-30), as does its launch price of 100.1, so
 the entry was removed. The frozen `2026-09-02-net15-usd` root and its `-hc`
-derivative were built with the old map and still carry `DBMF_EU × EURUSD`;
-EU_SUBSTITUTE_SPEC §12 erratum 16 lists what that touches. `download.py` prints
+derivative were regenerated without the factor and the EU lanes rerun the same
+day (EU_SUBSTITUTE_SPEC §12 erratum 16). `download.py` prints
 each line's currency on every run — the check for the next EU line.
 
 The TradingView symbol column carries the expected exchange prefixes; the

@@ -619,18 +619,22 @@ order mechanics beyond the cost map; any change to engine files or
     weekly return gap to US `DBMF` has a EURUSD beta of −0.2, against −1.1 for
     the EUR-quoted LQQ (vs QLD) and 0.0 for the USD-quoted CNDX (vs QQQ).
     `DBMF_EU` left `data/fx_lines.json` and the line registry reads USD.
-    **Not regenerated**, and therefore still carrying a spurious `× EURUSD`
-    factor on `DBMF_EU` (1.09209 → 1.15877 over the frozen window, about
-    +4 %/yr): the frozen `tests/data/2026-09-02-net15-usd` root and its `-hc`
-    derivative (`tests/test_usd.py` reproduces the former from the map as it was);
-    `results/overlap_eu` P6 and P8; `results/eu_points_2025.json` and
-    `_c20.json`, the lanes that trade `DBMF_EU`; and every `DBMF_EU` figure
-    quoted from them in `notes/eu-verdict.md` and
-    `docs/WINNING_STRATEGIES_CASH_SLEEVE.md` — in particular "+5 %/yr ahead of
-    US DBMF", which is close to the FX factor itself. On live `data/` through
-    2026-10-19 the line as traded runs +0.6 %/yr against US `DBMF` at a weekly
-    correlation of 0.79 (indicative, not the §4 procedure), against +3.3 %/yr
-    and 0.78 when multiplied by EURUSD. The P6 verdict and BLOCKED(DBMF_EU)
-    stand as recorded until the root is regenerated and the lanes are rerun —
-    an operator decision. No other line is affected: LQQ and MVEA resolve as
+    **Regenerated the same day** (operator decision): `make_usd.py` and
+    `make_haircut.py` rebuilt `tests/data/2026-09-02-net15-usd` and `-hc` in
+    place — `DBMF_EU` is now byte-copied with its `unadjusted/` twin (54 and
+    53 twins), every other file is unchanged — and `overlap_report.py`,
+    `synb_report.py` and all eleven lane runs were repeated. What moved: P6,
+    weekly corr 0.655 → 0.721, residual 9.66 → 7.04 %/yr, β 0.946 → 0.828,
+    drift +4.90 → +0.95 %/yr (monthly corr 0.834 → 0.972, quarterly 0.143 →
+    0.976); P8 (documentation); and the two eu-2025 lanes, where every arm
+    holding `DBMF_EU` loses 0.3–4.4 pp of CAGR (`DBMF_EU 100`: 44.38 →
+    40.06 % at base costs). What did not: `haircuts.json`, `results/synb`,
+    and the nine other lane results, which reproduce exactly apart from the
+    run stamp and were left as committed. **No verdict changed** — P6 is
+    still FAIL on the weekly correlation bar that decides it, so `DBMF`
+    carries no haircut and EU-B75D25 stays BLOCKED(DBMF_EU) — but the
+    recorded reason did: the "+5 %/yr ahead of US DBMF" was the EURUSD
+    factor (1.09209 → 1.15877 over the window, about +4 %/yr), not the fund.
+    `notes/eu-verdict.md` and `docs/WINNING_STRATEGIES_CASH_SLEEVE.md` are
+    corrected in place. No other line is affected: LQQ and MVEA resolve as
     EUR, XSPS as GBX.
