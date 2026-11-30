@@ -5,3 +5,5 @@ __pycache__/
 bt_secrets.py
 .DS_Store
 tview/token
+tview/csv/
+tview/started

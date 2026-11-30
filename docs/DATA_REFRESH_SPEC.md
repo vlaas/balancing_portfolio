@@ -334,3 +334,20 @@ or writes the repo's `data/` or `~/code/tview`.
      suite passes again (1285).
    - `git diff main..HEAD` touches no engine file, no frozen root and nothing
      under `results/`.
+4. **The downloader moved into this repo (2026-11-30).** `tview/download.py`
+   (`uv run`, one process, `websockets` + polars) replaces `~/code/tview`'s
+   `dl.sh`, `tview.py` and `convtocsv.py`; the watchlists are `tview/list` and
+   `tview/ndiv`, and the token is the git-ignored `tview/token`. `TVIEW_DIR`
+   therefore defaults to `tview`, not `~/code/tview` (§3.1, §4). The batch
+   contract of §3.1 is unchanged: same request settings, same `started` stamp,
+   same `csv/price/` and `csv/dividends/` files. There is no parquet step any
+   more. What changed is failure handling: a server error, a series without
+   bars or an expired token stops the run with exit status 1 instead of leaving
+   a file out silently, and `ndiv` is matched by whole line.
+   `tests/test_tview_download.py` covers it and pins the watchlists to live
+   `data/`. Verified on 2026-11-30 against the old pipeline's batch of the same
+   afternoon: a full run (64 symbols, 120 files, 5.1 minutes) matches it byte
+   for byte on every closed bar in 118 of the 120 files. The two TMF files
+   differ in one volume cell (2023-11-29: 6380982.0 against 6380982.3), which
+   TradingView serves both ways on repeated requests. The dry run reports the
+   same revisions and stops for both batches.

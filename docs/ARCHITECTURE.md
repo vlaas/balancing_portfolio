@@ -67,7 +67,7 @@ Decisions and their reasons:
   and never looks inside `unadjusted/` (DATA_LAYOUT_V2_SPEC §2). Invariants and
   spot checks live in `tests/test_total_return.py`; the convention is
   documented in `data/README.md`. Live `data/` is refreshed by `refresh_data.py`
-  (`docs/DATA_REFRESH_SPEC.md`), which merges a tview batch without dropping a
+  (`docs/DATA_REFRESH_SPEC.md`), which merges a `tview/download.py` batch without dropping a
   row and stops on any revision of existing history. A **net-of-withholding**
   twin of any root is
   derived by `make_net_tr.py` (committed generator, `docs/NET_TR_SPEC.md`):

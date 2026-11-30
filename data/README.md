@@ -106,21 +106,23 @@ live-pair bands).
 
 ## Export settings (tview)
 
-Live `data/` comes from the TradingView websocket downloader in `~/code/tview`
-(`dl.sh`, a local git repo outside this one) and is merged in by `refresh_data.py`
-(`docs/DATA_REFRESH_SPEC.md`), which never drops a row this directory holds. The
-2026-09-02 batch was already a tview batch; the manual *Export chart data…*
-procedure this section used to describe is retired.
+Live `data/` comes from the TradingView websocket downloader `tview/download.py`
+(in this repo since 2026-11-30; before that `dl.sh` in `~/code/tview`) and is merged
+in by `refresh_data.py` (`docs/DATA_REFRESH_SPEC.md`), which never drops a row this
+directory holds. The 2026-09-02 batch was already a tview batch; the manual *Export
+chart data…* procedure this section used to describe is retired.
 
-1. `~/code/tview/token` holds a TradingView auth token — untracked there, and it
-   never enters this repo.
-2. `cd ~/code/tview && ./dl.sh` clears `price/`, `dividends/` and `csv/`, writes
-   its UTC start to `started`, and for each line of `list` (`MARKET:TICKER
-   [RENAME]`, e.g. `EURONEXT:DBMF DBMF_EU`) downloads the full daily history
-   twice: an `adjustment=splits` pass into `price/<SYM>` and, unless the line is
-   in `ndiv`, an `adjustment=dividends` pass into `dividends/<SYM>`.
-   `convtocsv.py` writes both to `csv/price/` and `csv/dividends/` in this
-   directory's file layout.
+1. `tview/token` holds a TradingView auth token — git-ignored, never printed. It
+   is a JWT that lives four hours; the downloader refuses an expired one before it
+   clears anything.
+2. `uv run tview/download.py` clears `tview/csv/`, writes its UTC start to
+   `tview/started`, and for each line of `tview/list` (`MARKET:TICKER [RENAME]`,
+   e.g. `EURONEXT:DBMF DBMF_EU`) downloads the full daily history twice: an
+   `adjustment=splits` pass into `csv/price/<SYM>.csv` and, unless the line is in
+   `tview/ndiv`, an `adjustment=dividends` pass into `csv/dividends/<SYM>.csv`,
+   both in this directory's file layout. It prints one line per series (symbol,
+   pass, currency, bars, first and last date) and stops with exit status 1 on a
+   series that fails; a full run takes about five minutes.
 3. `uv run refresh_data.py` — a dry run: one line per symbol with every trim,
    revision and stop.
 4. `uv run refresh_data.py --write [--accept SYM ...]` — `--accept` takes a
@@ -136,9 +138,11 @@ procedure this section used to describe is retired.
 | `csv/price/<SYM>.csv`, SPX XNDX VIX VIX3M NDX EURUSD GBPUSD | `index/<SYM>.csv` |
 
 - A symbol's class is the folder it already has here. Adding a symbol is a manual
-  step: copy its files into that folder and move the pins of `tests/test_layout.py`
-  and `tests/test_total_return.py` in the same commit.
-- Run `dl.sh` any time: bars that had not closed at `started` are trimmed (US
+  step: add its line to `tview/list` (and to `tview/ndiv` for a single series),
+  copy its files into that folder and move the pins of `tests/test_layout.py`
+  and `tests/test_total_return.py` in the same commit; `tests/test_tview_download.py`
+  holds the watchlist to this directory.
+- Run `download.py` any time: bars that had not closed at `started` are trimmed (US
   16:00 ET, Cboe 16:15 ET, LSE 16:35 London, Xetra and Euronext 17:35 CET, and an
   `FX_IDC` bar at 22:00 UTC the day after its label, so a weekday batch always
   ends in an open FX bar). A start after 16:15 ET keeps the day's bars: 23:15

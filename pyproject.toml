@@ -2,7 +2,7 @@
 name = "balancing-portfolio"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["polars>=1.0", "matplotlib>=3.9"]
+dependencies = ["polars>=1.0", "matplotlib>=3.9", "websockets>=17.4"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

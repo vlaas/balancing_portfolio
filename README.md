@@ -62,7 +62,7 @@ Data notes:
   dividend-adjusted export, so distributions are reinvested at the ex-date close and
   results are total-return (gross of withholding). The unadjusted series sits in
   `data/unadjusted/` as reference, indices and FX in `data/index/`; see `data/README.md`.
-  Live `data/` is refreshed from the TradingView downloader by `refresh_data.py`, which
+  Live `data/` is refreshed from the TradingView downloader (`tview/download.py`) by `refresh_data.py`, which
   never drops a row and stops on any revision of existing history
   (`docs/DATA_REFRESH_SPEC.md`).
 - **Missing dates:** BTAL is missing ~73 trading days that SPY/TQQQ have. The trading

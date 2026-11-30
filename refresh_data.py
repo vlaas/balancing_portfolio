@@ -1,6 +1,6 @@
 """Merge a tview batch into live `data/` without losing history (DATA_REFRESH_SPEC).
 
-Reads the `csv/` output of `~/code/tview/dl.sh` together with its `list`, `ndiv`
+Reads the `csv/` output of `tview/download.py` together with its `list`, `ndiv`
 and `started` stamp, and updates `data/adjusted/`, `data/unadjusted/` and
 `data/index/` (DATA_LAYOUT_V2_SPEC §2). A symbol's class is the folder it already
 has in `data/`; a symbol `data/` does not hold is refused, never guessed.
@@ -267,8 +267,8 @@ def write(plans: list[Plan], data: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("tview", type=Path, nargs="?", default=Path.home() / "code" / "tview",
-                        help="the tview folder (default: ~/code/tview)")
+    parser.add_argument("tview", type=Path, nargs="?", default=Path("tview"),
+                        help="the tview folder (default: tview)")
     parser.add_argument("--data", type=Path, default=Path("data"), help="live root (default: data)")
     parser.add_argument("--accept", action="append", default=[], metavar="SYM",
                         help="take this symbol's reported revisions, repeatable")
