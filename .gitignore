@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 bt_secrets.py
 .DS_Store
+tview/token
